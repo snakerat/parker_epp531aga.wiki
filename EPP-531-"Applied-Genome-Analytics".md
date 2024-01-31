@@ -4,4 +4,8 @@
 
 [Lecture_2_Introduction to Biological Computing.pdf](https://github.com/snakerat/parker_epp531aga/files/14116985/Lecture_2_Introduction.to.Biological.Computing.pdf)
 
+```
+code goes here
+```
+
 https://docs.github.com/en/get-started/quickstart/hello-world

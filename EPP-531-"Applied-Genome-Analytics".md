@@ -9,3 +9,10 @@ print("code goes here")
 ```
 
 https://docs.github.com/en/get-started/quickstart/hello-world
+
+##Lab_1
+```
+print ("code goes here")
+```
+
+##Lab_2

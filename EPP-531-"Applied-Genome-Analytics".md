@@ -21,4 +21,5 @@ print ("spack load diamond@2.0.15")
 print ("diamond makedb --in zebrafish.1.protein.faa -d zebrafish")
 print ("diamond blastp -q ../Data/mgProteome.fasta -d zebrafish.dmnd -o mgProtvsZebra")
 ```
-![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/61e501d8-a848-41a1-924d-1aabfc573f51)
+![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/6025b9ce-b43f-4c8c-ac2f-c700709f3767)
+

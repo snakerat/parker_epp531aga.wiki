@@ -17,5 +17,8 @@ print ("code goes here")
 
 # Lab_2
 ```
-print ("code goes here")
+print ("spack load diamond@2.0.15")
+print ("diamond makedb --in zebrafish.1.protein.faa -d zebrafish")
+print ("diamond blastp -q ../Data/mgProteome.fasta -d zebrafish.dmnd -o mgProtvsZebra")
 ```
+![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/61e501d8-a848-41a1-924d-1aabfc573f51)

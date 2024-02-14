@@ -39,9 +39,25 @@ head -n 250 mgGenes.txt | tail -n 1
 
 # Lab_2
 ```
+wget https://www.arabidopsis.org/download_files/Genes/TAIR10_genome_release/TAIR10_chromosome_files/TAIR10_chr_all.fas.gz
+gunzip TAIR10_chr_all.fas.gz
+ls -l
+less TAIR10_chr_all.fas
+cat TAIR10_chr_all.fas | grep ">" |wc -l
+grep ">" TAIR10_chr_all.fas
+wget https://www.arabidopsis.org/download_files/Sequences/Araport11_blastsets/Araport11_pep_20220914.gz
+gunzip Araport11_pep_20220914.gz
+less Araport11_pep_20220914
+spack list blast
+spack load blast-plus
+curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
+gunzip zebrafish.1.protein.faa.gz
+makeblastdb -in zebrafish.1.protein.faa -dbtype prot
+blastp -query ../Data/mgProteome.fasta -db zebrafish.1.protein.faa -out zebravsMG.txt
+tail zebravsMG.txt
 spack load diamond@2.0.15
 diamond makedb --in zebrafish.1.protein.faa -d zebrafish
 diamond blastp -q ../Data/mgProteome.fasta -d zebrafish.dmnd -o mgProtvsZebra
 ```
-![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/6025b9ce-b43f-4c8c-ac2f-c700709f3767)
+![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/39db1c31-9b4e-43f3-bf71-0098fa10170d)
 

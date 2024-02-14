@@ -12,7 +12,29 @@ https://docs.github.com/en/get-started/quickstart/hello-world
 
 # Lab_1
 ```
-print ("code goes here")
+screen -S Lab_1
+mkdir Commandline_Lab
+cd ./Commandline_Lab
+ls
+nano Text_1.txt
+##ctrl x-->y
+mv Text_1.txt Myfile_1.txt
+##open new terminal, scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx....
+rm Myfile_1.txt
+scp -r ./Data/ jpark107@sphinx.ag.utk.edu:/pickett_sphinx...
+ls | wc -l
+less mgGenes.txt
+cat mgGenes.txt | grep "MG" |wc -l
+head mgGenes.txt
+tail mgGenes.txt
+cat mgGenes.txt | grep "+" | wc -l
+cat mgGenes.txt | grep "-" | wc -l
+nano mgGenes.txt #edit out the extra "-"
+cut -f 1-4 mgGenes.txt | grep "+" > Plus_genes.txt
+cut -f 1-4 mgGenes.txt | grep "-" > Plus_genes.txt
+cat Plus_genes.txt | grep "MG" | wc -l
+head -n 250 mgGenes.txt | tail -n 1
+#ctrl a+d
 ```
 
 # Lab_2

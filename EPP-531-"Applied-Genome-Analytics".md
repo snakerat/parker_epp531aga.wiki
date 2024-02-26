@@ -61,3 +61,31 @@ diamond blastp -q ../Data/mgProteome.fasta -d zebrafish.dmnd -o mgProtvsZebra
 ```
 ![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/39db1c31-9b4e-43f3-bf71-0098fa10170d)
 
+# Module 2_Lab 1
+```
+ssh jpark107@sphinx.ag.utk.edu
+
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/m84109_240206_204137_s2.hifi_reads.bc2017.bam .
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/m84109_240206_204137_s2.hifi_reads.bc2017.bam.pbi .
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/gbru.m84109_240206_204137_s2.hifi_reads.bc2017.bam.md5 .
+
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/results/salbidum01_1334140/Hi-C/salbidum01_1334141_S3HiC_R1.fastq.gz .
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/results/salbidum01_1334140/Hi-C/salbidum01_1334141_S3HiC_R2.fastq.gz .
+
+apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --version
+
+apptainer exec -B $PWD -B /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/ /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
+
+samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtools_HiFI_reads.fq
+
+ls
+mkdir Hi-C_fastqc
+spack load fastqc
+fastqc *fastq.gz -o Hi-C_fastqc
+
+
+##export and view fastqc .html files
+##in another window
+scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/jesseparker/01_Data/Hi-C_fastqc/salbidum01_1334141_S3HiC_R1_fastqc.html
+scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/jesseparker/01_Data/Hi-C_fastqc/salbidum01_1334141_S3HiC_R2_fastqc.html
+```

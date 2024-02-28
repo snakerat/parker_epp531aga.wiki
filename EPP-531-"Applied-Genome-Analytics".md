@@ -91,3 +91,21 @@ scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/jesseparker/0
 ```
 ![salbidum2](https://github.com/snakerat/parker_epp531aga/assets/146271517/f349d313-a2f7-4c51-928a-edddbcdaa62b)
 ![salbidum1](https://github.com/snakerat/parker_epp531aga/assets/146271517/d67c26d0-cc17-4912-bdcd-a699e7ed56e4)
+```
+##downsample reads to 20%
+spack load seqtk
+seqtk sample -s100 sassafras_samtools_HiFI_reads.fq 1058313 > sassafras_downsample20x_hifi.fq
+
+ls
+nano hifiasm.sh
+##paste the following into the nano
+/sphinx_local/software/hifiasm/hifiasm \
+-o Sassafras_V1.0_with_Hi-C \
+-t 3 \
+--hg-size 800m \
+--h1 salbidum01_1334141_S3HiC_R1.fastq.gz \
+--h2 salbidum01_1334141_S3HiC_R2.fastq.gz \
+sassafras_samtools_HiFI_reads.fq
+##
+bash hifiasm.sh
+```

@@ -89,3 +89,5 @@ fastqc *fastq.gz -o Hi-C_fastqc
 scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/jesseparker/01_Data/Hi-C_fastqc/salbidum01_1334141_S3HiC_R1_fastqc.html
 scp jpark107@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/jesseparker/01_Data/Hi-C_fastqc/salbidum01_1334141_S3HiC_R2_fastqc.html
 ```
+![salbidum2](https://github.com/snakerat/parker_epp531aga/assets/146271517/f349d313-a2f7-4c51-928a-edddbcdaa62b)
+![salbidum1](https://github.com/snakerat/parker_epp531aga/assets/146271517/d67c26d0-cc17-4912-bdcd-a699e7ed56e4)

@@ -109,3 +109,4 @@ sassafras_samtools_HiFI_reads.fq
 ##
 bash hifiasm.sh
 ```
+![screenshotbashhifi](https://github.com/snakerat/parker_epp531aga/assets/146271517/33da25fe-6aab-4ebe-b86a-083e00607f75)

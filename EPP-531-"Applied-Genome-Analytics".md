@@ -114,7 +114,7 @@ bash hifiasm.sh
 # Module 2_Lab 2
 ```
 #convert hifiasm output to fasta
-##screenshot of stats on 103x hap1 and hap2, 1700m/ 0.5 
+#closest Sassafras albidum with mitochondrial genome
 ```
 # Troubleshooting Assignment
 ```

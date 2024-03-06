@@ -116,3 +116,5 @@ bash hifiasm.sh
 #convert hifiasm output to fasta
 
 ```
+![screenshot_fasta](https://github.com/snakerat/parker_epp531aga/assets/146271517/c92b7d5d-d583-46d4-804b-2fd88f369b32)
+![scfeenshot](https://github.com/snakerat/parker_epp531aga/assets/146271517/e14cd606-61c9-43f1-8804-72c40553a8f3)

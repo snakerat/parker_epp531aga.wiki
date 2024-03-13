@@ -118,6 +118,11 @@ bash hifiasm.sh
 ```
 # Troubleshooting Assignment
 ```
+bashhifiasm.sh
+awk '/^S/{print ">"$2;print $3}' 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.gfa  > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.fasta
+awk '/^S/{print ">"$2;print $3}' 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.gfa  > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.fasta
+/sphinx_local/software/bbmap/stats.sh -Xmx10g in=103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.fasta > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.stats.txt
+/sphinx_local/software/bbmap/stats.sh -Xmx10g in=103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.fasta > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.stats.txt
 ##screenshot of stats on 103x hap1 and hap2, 1700m/ 0.5 
 ```
 ![screenshot_fasta](https://github.com/snakerat/parker_epp531aga/assets/146271517/c92b7d5d-d583-46d4-804b-2fd88f369b32)

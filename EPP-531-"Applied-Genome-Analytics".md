@@ -32,7 +32,7 @@ cat mgGenes.txt | grep "+" | wc -l
 cat mgGenes.txt | grep "-" | wc -l
 nano mgGenes.txt #edit out the extra "-"
 cut -f 1-4 mgGenes.txt | grep "+" > Plus_genes.txt
-cut -f 1-4 mgGenes.txt | grep "-" > Plus_genes.txt
+cut -f 1-4 mgGenes.txt | grep "-" > Neg_genes.txt
 cat Plus_genes.txt | grep "MG" | wc -l
 head -n 250 mgGenes.txt | tail -n 1
 #ctrl a+d

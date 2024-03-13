@@ -12,6 +12,7 @@ https://docs.github.com/en/get-started/quickstart/hello-world
 
 # Lab_1
 ```
+##to get help with a command type "man" followed by command (e.g. "man wc")
 screen -S Lab_1
 mkdir Commandline_Lab
 cd ./Commandline_Lab

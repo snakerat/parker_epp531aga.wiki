@@ -128,3 +128,34 @@ awk '/^S/{print ">"$2;print $3}' 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p
 ```
 ![screenshot_fasta](https://github.com/snakerat/parker_epp531aga/assets/146271517/c92b7d5d-d583-46d4-804b-2fd88f369b32)
 ![scfeenshot](https://github.com/snakerat/parker_epp531aga/assets/146271517/e14cd606-61c9-43f1-8804-72c40553a8f3)
+
+# Busco
+```
+mkdir Busco
+cd Busco
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/analysis/Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/analysis/Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_results
+
+mkdir MT_CP_removal
+cd MT_CP_removal
+ln -s /pickett_sphinx/projects/EPP531_AGA/turner/M2Lab2/analysis/C_camphora_mito.fasta
+ln -s /pickett_sphinx/projects/EPP531_AGA/turner/M2Lab2/analysis/S_albidum_plastome.fasta
+
+spack load minimap2
+minimap2 -t 5 -x asm5 S_albidum_plastome.fasta Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta > Sassafras_cp_alignment.paf
+
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Busco/find_scaffolds_by_paf_coverage.py .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Busco/remove_contigs_by_name.py .
+spack load /zgeto5t
+python3 find_scaffolds_by_paf_coverage.py Sassafras_cp_alignment.paf > Alignment_list.txt
+spack load /lot4f7q
+python remove_contigs_by_name.py Alignment_list.txt Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta
+
+mv Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta  assembly-CP_filtered.fasta
+minimap2 -t 5 -x asm20 C_camphora_mito.fasta  assembly-CP_filtered.fasta > Alignment.paf
+python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list_mito.txt
+python remove_contigs_by_name.py Alignment_list_mito.txt assembly-CP_filtered.fasta
+
+
+
+```

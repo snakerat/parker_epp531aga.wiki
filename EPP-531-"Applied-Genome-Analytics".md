@@ -156,6 +156,24 @@ minimap2 -t 5 -x asm20 C_camphora_mito.fasta  assembly-CP_filtered.fasta > Align
 python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list_mito.txt
 python remove_contigs_by_name.py Alignment_list_mito.txt assembly-CP_filtered.fasta
 
+##need to run this busco!
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i assembly-CP_filtered.fasta.filtered -m genome -l embryophyta -c 5 -o busco_results_filtered
 
+# Juicer
+#create folder structure
+mkdir Juicer
+cd Juicer/
+
+#Hap 1
+mkdir hap1
+cd hap1/
+
+mkdir references
+cd references/
+#link in filtered fasta (removed chloroplast and mitochondria DNA)
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/MT_CP_removal/assembly-CP_filtered.fasta.filtered
+spack load /be6uuqp
+#index genome
+bwa index assembly-CP_filtered.fasta.filtered
 
 ```

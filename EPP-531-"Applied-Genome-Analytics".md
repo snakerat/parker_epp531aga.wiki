@@ -183,4 +183,19 @@ python /pickett_shared/software/juicer-1.6/misc/generate_site_positions.py DpnII
 #output is named "sassafrass_hap1.p_ctg_" + restriction enzyme
 awk 'BEGIN{OFS="\t"}{print $1, $NF}' sassafrass_hap1.p_ctg_DpnII.txt > sassafrass_hap1.p_ctg_DpnII.chrom.sizes
 cd ..
+
+mkdir fastq
+cd fastq
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/salbidum01_1334141_S3HiC_R1.fastq.gz .
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/salbidum01_1334141_S3HiC_R2.fastq.gz .
+cd ..
+
+bash /pickett_shared/software/juicer-1.6/CPU/juicer.sh \
+        -g sassafrass_hap1.p_ctg \
+        -D /pickett_shared/software/juicer-1.6/CPU/ \
+        -t 10 \
+        -d /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/Juicer/ \
+        -z ./references/assembly-CP_filtered.fasta.filtered \
+        -p ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.chrom.sizes \
+        -y ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.txt
 ```

@@ -158,8 +158,9 @@ python remove_contigs_by_name.py Alignment_list_mito.txt assembly-CP_filtered.fa
 
 ##need to run this busco!
 singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i assembly-CP_filtered.fasta.filtered -m genome -l embryophyta -c 5 -o busco_results_filtered
-
+```
 # Juicer
+```
 #create folder structure
 mkdir Juicer
 cd Juicer/

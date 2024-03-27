@@ -177,4 +177,10 @@ spack load /be6uuqp
 #index genome
 bwa index assembly-CP_filtered.fasta.filtered
 
+mkdir restriction_sites
+cd restriction_sites/
+python /pickett_shared/software/juicer-1.6/misc/generate_site_positions.py DpnII sassafrass_hap1.p_ctg ../references/assembly-CP_filtered.fasta.filtered
+#output is named "sassafrass_hap1.p_ctg_" + restriction enzyme
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' sassafrass_hap1.p_ctg_DpnII.txt > sassafrass_hap1.p_ctg_DpnII.chrom.sizes
+cd ..
 ```

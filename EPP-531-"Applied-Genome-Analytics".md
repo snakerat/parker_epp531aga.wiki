@@ -199,3 +199,10 @@ bash /pickett_shared/software/juicer-1.6/CPU/juicer.sh \
         -p ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.chrom.sizes \
         -y ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.txt
 ```
+# 3D- DNA
+```
+mkdir 3D-DNA
+cd 3D-DNA
+
+/pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/Juicer/aligned/merged_nodups.txt
+```

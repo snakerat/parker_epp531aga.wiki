@@ -220,3 +220,9 @@ bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh 
         final \
         >& assembly-CP_filtered.fasta.filtered.3d_dna_final.out
 ```
+# Juicebox
+```
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.assembly 
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.hic
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.fasta 
+```

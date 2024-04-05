@@ -224,10 +224,21 @@ bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh 
 ```
 # Juicebox
 ![epp531_juiceboxassembly](https://github.com/snakerat/parker_epp531aga/assets/146271517/a27d4561-1e37-494b-b291-bbee904a864d)
-
 ```
+#Busco again
+mkdir Busco
+cd Busco
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.fasta 
+
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i assembly-CP_filtered.fasta.filtered.final.fasta -m genome -l embryophyta -c 5 -o busco_results2
 
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.assembly 
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.hic
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.fasta 
 ```
+# Syri
+![ChBrave_chr9-vs-K2_chr9](https://github.com/snakerat/parker_epp531aga/assets/146271517/f748e1de-8078-49a4-bad4-1be6427f41b0)
+
+```
+```
+

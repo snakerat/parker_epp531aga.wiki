@@ -156,9 +156,10 @@ minimap2 -t 5 -x asm20 C_camphora_mito.fasta  assembly-CP_filtered.fasta > Align
 python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list_mito.txt
 python remove_contigs_by_name.py Alignment_list_mito.txt assembly-CP_filtered.fasta
 
-##need to run this busco!
 singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i assembly-CP_filtered.fasta.filtered -m genome -l embryophyta -c 5 -o busco_results_filtered
 ```
+![epp531_busco](https://github.com/snakerat/parker_epp531aga/assets/146271517/efd32a9c-dd19-410b-baac-e7014c394247)
+
 # Juicer
 ```
 #create folder structure
@@ -177,7 +178,8 @@ spack load /be6uuqp
 #index genome
 bwa index assembly-CP_filtered.fasta.filtered
 
-mkdir restriction_sites
+mkdir restriction_
+sites
 cd restriction_sites/
 python /pickett_shared/software/juicer-1.6/misc/generate_site_positions.py DpnII sassafrass_hap1.p_ctg ../references/assembly-CP_filtered.fasta.filtered
 #output is named "sassafrass_hap1.p_ctg_" + restriction enzyme

@@ -221,7 +221,10 @@ bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh 
         >& assembly-CP_filtered.fasta.filtered.3d_dna_final.out
 ```
 # Juicebox
+![epp531_juiceboxassembly](https://github.com/snakerat/parker_epp531aga/assets/146271517/a27d4561-1e37-494b-b291-bbee904a864d)
+
 ```
+
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.assembly 
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.hic
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA/assembly-CP_filtered.fasta.filtered.final.fasta 

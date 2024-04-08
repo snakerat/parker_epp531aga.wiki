@@ -238,8 +238,23 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA
 ```
 # Syri
 ![ChBrave_chr9-vs-K2_chr9](https://github.com/snakerat/parker_epp531aga/assets/146271517/f748e1de-8078-49a4-bad4-1be6427f41b0)
-
 ```
+mkdir Syri
+cd Syri
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/*.fa .spack load minimap2
+minimap2 -ax asm5 -t 5 hap1_subset_9.fa hap1_subset_9.fa > hap1-vs-hap2.sam
+spack load /r67sol
+samtools view -b -@ 1 hap1-vs-hap2.sam > Dogwood_hap1-vs-hap2_Chr9.bam
+## Delete the SAM file to save space
+rm hap1-vs-hap2.sam
+singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Dogwood_hap1-vs-hap2_Chr9.bam -r hap1_subset_9.fa -q hap2_subset_9.fa -F B --cigar --nc 3
+#Install plotsr with conda
+conda create -n plotsr
+conda activate plotsr
+conda install bioconda::plotsr
+#Run Plotsr
+plotsr --sr syri.out --genomes genomes.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
+conda deactivate
 ```
 # Annotation
 ```
@@ -249,6 +264,8 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Genome_Hap2.
 #load the right perl
 spack load /ajwoixl
 #build database
+![epp531_syri1](https://github.com/snakerat/parker_epp531aga/assets/146271517/f7b18d25-b44b-4a1f-9c1d-6d4d315ab0c3)
+
 /pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Redbud_Genome_Hap2.fasta
 #repeat modeler... "pa -3" = 12 cores(pa x4)
 /pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log

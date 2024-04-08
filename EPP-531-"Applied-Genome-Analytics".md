@@ -238,6 +238,8 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA
 ```
 # Syri
 ![ChBrave_chr9-vs-K2_chr9](https://github.com/snakerat/parker_epp531aga/assets/146271517/f748e1de-8078-49a4-bad4-1be6427f41b0)
+![epp531_syri1](https://github.com/snakerat/parker_epp531aga/assets/146271517/f7b18d25-b44b-4a1f-9c1d-6d4d315ab0c3)
+
 ```
 mkdir Syri
 cd Syri
@@ -264,7 +266,6 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Genome_Hap2.
 #load the right perl
 spack load /ajwoixl
 #build database
-![epp531_syri1](https://github.com/snakerat/parker_epp531aga/assets/146271517/f7b18d25-b44b-4a1f-9c1d-6d4d315ab0c3)
 
 /pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Redbud_Genome_Hap2.fasta
 #repeat modeler... "pa -3" = 12 cores(pa x4)

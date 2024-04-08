@@ -241,4 +241,15 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/3D-DNA/3D-DNA
 
 ```
 ```
-
+# Annotation
+```
+#annotation of red bud genome using RepeatModeler and RepeatMasker
+#soft link fasta for redbud
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Genome_Hap2.fasta .
+#load the right perl
+spack load /ajwoixl
+#build database
+/pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Redbud_Genome_Hap2.fasta
+#repeat modeler... "pa -3" = 12 cores(pa x4)
+/pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log
+```

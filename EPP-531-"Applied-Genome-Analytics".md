@@ -289,6 +289,43 @@ cat Redbud_totalRepeatLib.fa | grep ">" | wc -l
 -gff \
 Redbud_Genome_Hap2.fasta \
 >& Redbud_1.0.0_RMasker.out
+
+/pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/repeatmodeler/RepeatMasker/Redbud_Genome_Hap2.fasta.masked
+spack load sratoolkit
+
+for i in $(cat list.txt);
+do
+    prefetch $i && fasterq-dump $i
+done
+
+cat ERR706845_1.fastq ERR706845_2.fastq > ERR706845_merge.fastq
+cat SRR1909126.fastq SRR1909127.fastq SRR957672.fastq > gigantea.fastq
+gzip gigantea.fastq > single_end_merged.gz
+spack load star
+
+STAR \
+        --runMode genomeGenerate \
+        --genomeDir Hap1 \
+        --genomeFastaFiles Redbud_Genome_Hap2.fasta.masked \
+        --runThreadN 3
+
+STAR \
+        --runMode genomeGenerate \
+        --genomeDir Hap1 \
+        --genomeSAindexNbases 13 \
+        --genomeFastaFiles Redbud_Genome_Hap2.fasta.masked \
+        --runThreadN 3
+
+STAR \
+        --genomeDir Hap1 \
+        --readFilesIn single_end_merged.gz \
+        --readFilesCommand zcat \
+        --outFileNamePrefix Redbud_Hap1-rna_ \
+        --outSAMtype BAM SortedByCoordinate \
+        --outSAMstrandField intronMotif \
+        --limitBAMsortRAM 107374182400 \
+        --runThreadN 10 \
+>& star_hap1.out
 ```
 
 

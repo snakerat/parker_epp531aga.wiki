@@ -290,6 +290,7 @@ cat Redbud_totalRepeatLib.fa | grep ">" | wc -l
 Redbud_Genome_Hap2.fasta \
 >& Redbud_1.0.0_RMasker.out
 
+#download NCBI data
 /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/repeatmodeler/RepeatMasker/Redbud_Genome_Hap2.fasta.masked
 spack load sratoolkit
 
@@ -301,6 +302,8 @@ done
 cat ERR706845_1.fastq ERR706845_2.fastq > ERR706845_merge.fastq
 cat SRR1909126.fastq SRR1909127.fastq SRR957672.fastq > gigantea.fastq
 gzip gigantea.fastq > single_end_merged.gz
+
+#star
 spack load star
 
 STAR \
@@ -327,5 +330,23 @@ STAR \
         --runThreadN 10 \
 >& star_hap1.out
 ```
+# Braker
+#using Lav's linked data
+![epp531_braker](https://github.com/snakerat/parker_epp531aga/assets/146271517/dda9cdf5-ec8c-4dd5-b472-f4ef0f2d6065)
+![epp531_braker2](https://github.com/snakerat/parker_epp531aga/assets/146271517/00d9148d-24c0-4f09-a45b-2acdef8e4962)
 
+```
+#after linking above files and creating directory, run the following using the masked fasta and the bam file:
+singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --genome=Redbud_Genome_Hap2.fasta.masked \
+--bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
+--prot_seq=Viridiplantae.fa \
+--workingdir=braker_hap1 \
+--threads 5 \
+--useexisting \
+--gff3 \
+--AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
+--species=Ccanadensis
+```
+homework: use braker.aa in output folder to run busco this is the amino acid file
+this will be in the braker_hap1 folder. lab 4? was where we ran busco before, but need to change code to account for amino acid sequences rather than nucleotides
 

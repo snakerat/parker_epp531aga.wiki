@@ -347,6 +347,6 @@ singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --gen
 --AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
 --species=Ccanadensis
 ```
-homework: use braker.aa in output folder to run busco this is the amino acid file
+homework: check braker.log files to see if there is any error. use braker.aa in output folder to run busco. this is the amino acid file
 this will be in the braker_hap1 folder. lab 4? was where we ran busco before, but need to change code to account for amino acid sequences rather than nucleotides
 

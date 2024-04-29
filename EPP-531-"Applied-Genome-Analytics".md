@@ -353,6 +353,6 @@ this will be in the braker_hap1 folder. lab 4? was where we ran busco before, bu
 /home/jpark107/miniconda3/envs/busco/bin/busco --mode proteins -i braker.aa -o braker_aa_busco -
 l embryophyta -c 4
 
-/pickett_sphinx/projects/EPP531_AGA/jesseparker/Braker/braker_hap1/braker.aa
 ```
-![epp531_busco](https://github.com/snakerat/parker_epp531aga/assets/146271517/5bc9cef7-1cf3-45df-ba4a-7f8f13039db9)
+
+![epp531_busco2](https://github.com/snakerat/parker_epp531aga/assets/146271517/52d67f66-52c5-48cb-9a2b-3e4155b7fa39)

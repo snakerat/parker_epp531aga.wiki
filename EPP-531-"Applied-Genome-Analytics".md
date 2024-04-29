@@ -349,4 +349,10 @@ singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --gen
 ```
 homework: check braker.log files to see if there is any error. use braker.aa in output folder to run busco. this is the amino acid file
 this will be in the braker_hap1 folder. lab 4? was where we ran busco before, but need to change code to account for amino acid sequences rather than nucleotides
+```
+/home/jpark107/miniconda3/envs/busco/bin/busco --mode proteins -i braker.aa -o braker_aa_busco -
+l embryophyta -c 4
 
+/pickett_sphinx/projects/EPP531_AGA/jesseparker/Braker/braker_hap1/braker.aa
+```
+![epp531_busco](https://github.com/snakerat/parker_epp531aga/assets/146271517/5bc9cef7-1cf3-45df-ba4a-7f8f13039db9)

@@ -376,3 +376,21 @@ spack load transdecoder
 -d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
 -t 5
 ```
+```
+#how to kill screens:
+all screens: pkill screen
+```
+# annotation, final project
+```
+find RNA seq data for sassafras or related organisms
+write something about sassafras importance, phylogeny?
+
+
+ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Final_Data/Sassafras_genome.fasta
+# Load the right Perl
+#building database
+spack load /ajwoixl
+/pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Sassafras_genome.fasta
+/pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log
+
+```

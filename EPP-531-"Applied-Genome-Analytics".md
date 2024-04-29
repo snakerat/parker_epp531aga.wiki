@@ -353,6 +353,26 @@ this will be in the braker_hap1 folder. lab 4? was where we ran busco before, bu
 /home/jpark107/miniconda3/envs/busco/bin/busco --mode proteins -i braker.aa -o braker_aa_busco -
 l embryophyta -c 4
 
-```
 
+
+```
 ![epp531_busco2](https://github.com/snakerat/parker_epp531aga/assets/146271517/52d67f66-52c5-48cb-9a2b-3e4155b7fa39)
+```
+#entap
+mv braker.aa Ccanadensis_protein_hap1.fasta #rename braker output
+mkdir entap
+cd entap
+ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/Braker/braker_hap1/Ccanadensis_protein_hap1.fasta #softlink .aa file
+#load dependencies
+spack load diamond
+spack load rsem
+spack load interproscan
+spack load transdecoder
+#run entap
+/sphinx_local/software/EnTAP-1.0.0/bin/EnTAP \
+--runP \
+-i Ccanadensis_protein_hap1.fasta \
+--ini /sphinx_local/software/EnTAP-1.0.0/entap_config_Oct2023.ini \
+-d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
+-t 5
+```

@@ -385,12 +385,32 @@ all screens: pkill screen
 find RNA seq data for sassafras or related organisms
 write something about sassafras importance, phylogeny?
 
+rna-seq data accession numbers
+sassafras albidum:
 
-ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Final_Data/Sassafras_genome.fasta
-# Load the right Perl
-#building database
-spack load /ajwoixl
-/pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Sassafras_genome.fasta
-/pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log
+SRR8298324
+ERR2040130
 
+sassafras tzumu:
+SRR8298322
+SRR10063932
+SRR10063934
+SRR10063935
+SRR10063936
+SRR10063937
+SRR10063938
+SRR10064012
+SRR10064013 
+
+for i in $(cat accessions_list.txt);
+do
+    prefetch $i && fasterq-dump $i
+donecat 
+
+
+cat  ERR2040130_1.fastq ERR2040130_2.fastq > ERR2040130_merge.fastq
+
+cat ERR2040130_1.fastq  SRR8298324_1.fastq > Sassafrasalbidum_rnaseq_1.fastq
+cat ERR2040130_2.fastq  SRR8298324_2.fastq > Sassafrasalbidum_rnaseq_2.fastq
+gzip Sassafrasalbidum_rnaseq_1.fastq > Sassafrasalbidum_rnaseq_1.fastq.gz
 ```

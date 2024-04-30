@@ -414,4 +414,7 @@ cat ERR2040130_1.fastq  SRR8298324_1.fastq > Sassafrasalbidum_rnaseq_1.fastq
 cat ERR2040130_2.fastq  SRR8298324_2.fastq > Sassafrasalbidum_rnaseq_2.fastq
 gzip Sassafrasalbidum_rnaseq_1.fastq > Sassafrasalbidum_rnaseq_1.fastq.gz
 gzip Sassafrasalbidum_rnaseq_2.fastq > Sassafrasalbidum_rnaseq_2.fastq.gz
+
+/pickett_sphinx/projects/EPP531_AGA/jesseparker/final_project/Sassafrasalbidum_rnaseq_1.fastq.gz
+/pickett_sphinx/projects/EPP531_AGA/jesseparker/final_project/Sassafrasalbidum_rnaseq_2.fastq.gz
 ```

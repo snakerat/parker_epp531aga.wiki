@@ -62,7 +62,7 @@ diamond blastp -q ../Data/mgProteome.fasta -d zebrafish.dmnd -o mgProtvsZebra
 ```
 ![image](https://github.com/snakerat/parker_epp531aga/assets/146271517/39db1c31-9b4e-43f3-bf71-0098fa10170d)
 
-# Module 2_Lab 1
+# Module 2_Lab 1 Sassafras genome assembly
 ```
 ssh jpark107@sphinx.ag.utk.edu
 
@@ -112,29 +112,39 @@ bash hifiasm.sh
 ```
 ![screenshotbashhifi](https://github.com/snakerat/parker_epp531aga/assets/146271517/33da25fe-6aab-4ebe-b86a-083e00607f75)
 
-# Module 2_Lab 2
+# Module 2_Lab 2 Hifiasm Assembly / Troubleshooting Assignment
 ```
 #convert hifiasm output to fasta
 #closest Sassafras albidum with mitochondrial genome
 ```
-# Troubleshooting Assignment
 ```
 bashhifiasm.sh
 awk '/^S/{print ">"$2;print $3}' 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.gfa  > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.fasta
 awk '/^S/{print ">"$2;print $3}' 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.gfa  > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.fasta
 /sphinx_local/software/bbmap/stats.sh -Xmx10g in=103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.fasta > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap1.p_ctg.stats.txt
 /sphinx_local/software/bbmap/stats.sh -Xmx10g in=103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.fasta > 103x_Sassafras_V1.0_with_Hi-C_0.4_jp.hic.hap2.p_ctg.stats.txt
+
+/sphinx_local/software/hifiasm/hifiasm \
+-o Sassafras_V1.0_with_Hi-C \
+-t 2 \
+-s (0.40 - 0.55) \
+--hg-size (1600 - 1700m) \
+--h1 salbidum01_1334141_S3HiC_R1.fastq.gz \
+--h2 salbidum01_1334141_S3HiC_R2.fastq.gz \
+sassafras_samtools_HiFI_reads.fq \
+>& hifiasm_output.txt
+
 ##screenshot of stats on 103x hap1 and hap2, 1700m/ 0.5 
 ```
 ![screenshot_fasta](https://github.com/snakerat/parker_epp531aga/assets/146271517/c92b7d5d-d583-46d4-804b-2fd88f369b32)
 ![scfeenshot](https://github.com/snakerat/parker_epp531aga/assets/146271517/e14cd606-61c9-43f1-8804-72c40553a8f3)
 
-# Busco
+# BUSCO Genome Assessment
 ```
 mkdir Busco
 cd Busco
 ln -s /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/analysis/Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta
-singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/analysis/Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_results
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i /pickett_sphinx/projects/EPP531_AGA/jesseparker/hifiasm_data/analysis/Sassafras_V1.0_with_Hi-C_0.5.hic.hap1.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_resultscd
 
 mkdir MT_CP_removal
 cd MT_CP_removal
@@ -417,4 +427,6 @@ gzip Sassafrasalbidum_rnaseq_2.fastq > Sassafrasalbidum_rnaseq_2.fastq.gz
 
 /pickett_sphinx/projects/EPP531_AGA/jesseparker/final_project/Sassafrasalbidum_rnaseq_1.fastq.gz
 /pickett_sphinx/projects/EPP531_AGA/jesseparker/final_project/Sassafrasalbidum_rnaseq_2.fastq.gz
+
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i /pickett_sphinx/projects/EPP531_AGA/jesseparker/Final_Data/Sassafras_genome.fasta -m genome -l embryophyta -c 2 -o busco_results
 ```
